@@ -1,269 +1,320 @@
 (() => {
   const LANG_DB = {
-    en: [["ENGLISH", "I Love You"]],
+    en: ["I Love You"],
     indian: [
-      ["HINDI", "मैं तुमसे प्यार करता हूँ"], ["HINDI", "मैं तुमसे प्यार करती हूँ"],
-      ["BENGALI", "আমি তোমাকে ভালোবাসি"], ["TELUGU", "నేను నిన్ను ప్రేమిస్తున్నాను"],
-      ["TAMIL", "நான் உன்னை காதலிக்கிறேன்"], ["MARATHI", "मी तुझ्यावर प्रेम करतो"],
-      ["GUJARATI", "હું તને પ્રેમ કરું છું"], ["PUNJABI", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"],
-      ["KANNADA", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"], ["MALAYALAM", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"],
-      ["ODIA", "ମୁଁ ତୁମକୁ ଭଲ ପାଏ"], ["ASSAMESE", "মই তোমাক ভাল পাওঁ"],
-      ["URDU", "میں تم سے محبت کرتا ہوں"], ["NEPALI", "म तिमीलाई माया गर्छु"]
+      "मैं तुमसे प्यार करता हूँ", "मैं तुमसे प्यार करती हूँ", "আমি তোমাকে ভালোবাসি",
+      "నేను నిన్ను ప్రేమిస్తున్నాను", "நான் உன்னை காதலிக்கிறேன்", "मी तुझ्यावर प्रेम करतो",
+      "હું તને પ્રેમ કરું છું", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ",
+      "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു", "ମୁଁ ତୁମକୁ ଭଲ ପାଏ", "মই তোমাক ভাল পাওঁ",
+      "میں تم سے محبت کرتا ہوں", "म तिमीलाई माया गर्छु"
     ],
     european: [
-      ["FRENCH", "Je t'aime"], ["SPANISH", "Te amo"], ["GERMAN", "Ich liebe dich"],
-      ["ITALIAN", "Ti amo"], ["PORTUGUESE", "Eu te amo"], ["DUTCH", "Ik hou van jou"],
-      ["RUSSIAN", "Я тебя люблю"], ["POLISH", "Kocham cię"], ["UKRAINIAN", "Я тебе кохаю"],
-      ["GREEK", "Σ'αγαπώ"], ["SWEDISH", "Jag älskar dig"], ["NORWEGIAN", "Jeg elsker deg"],
-      ["DANISH", "Jeg elsker dig"], ["FINNISH", "Rakastan sinua"], ["ICELANDIC", "Ég elska þig"],
-      ["CZECH", "Miluji tě"], ["SLOVAK", "Ľúbim ťa"], ["HUNGARIAN", "Szeretlek"],
-      ["ROMANIAN", "Te iubesc"], ["BULGARIAN", "Обичам те"], ["CROATIAN", "Volim te"],
-      ["SERBIAN", "Волим те"], ["TURKISH", "Seni seviyorum"], ["IRISH", "Tá grá agam duit"],
-      ["WELSH", "Rwy'n dy garu di"], ["HAWAIIAN", "Aloha au ia 'oe"]
+      "Je t'aime", "Te amo", "Ich liebe dich", "Ti amo", "Eu te amo",
+      "Ik hou van jou", "Я тебя люблю", "Kocham cię", "Я тебе кохаю", "Σ'αγαπώ",
+      "Jag älskar dig", "Jeg elsker deg", "Jeg elsker dig", "Rakastan sinua", "Ég elska þig",
+      "Miluji tě", "Ľúbim ťa", "Szeretlek", "Te iubesc", "Обичам те",
+      "Volim te", "Волим те", "Seni seviyorum", "Tá grá agam duit", "Rwy'n dy garu di", "Te amo"
     ],
     asian: [
-      ["JAPANESE", "愛してる"], ["KOREAN", "사랑해"], ["CHINESE", "我爱你"],
-      ["CHINESE", "我愛你"], ["ARABIC", "أحبك"], ["PERSIAN", "دوستت دارم"],
-      ["HEBREW", "אני אוהב אותך"], ["THAI", "ฉันรักคุณ"], ["VIETNAMESE", "Anh yêu em"],
-      ["INDONESIAN", "Aku cinta kamu"], ["MALAY", "Saya cintakan awak"], ["FILIPINO", "Mahal kita"],
-      ["SWAHILI", "Nakupenda"], ["AMHARIC", "እወድሻለሁ"]
+      "愛してる", "사랑해", "我爱你", "我愛你", "أحبك", "دوستت دارم",
+      "אני אוהב אותך", "ฉันรักคุณ", "Anh yêu em", "Aku cinta kamu",
+      "Saya cinta padamu", "Mahal kita", "Nakupenda", "እወድሻለሁ"
     ]
   };
-const PALETTES = {
-    lavenderGold: ["#e9d5ff", "#f472b6", "#fcd34d"],
-    roseWhite: ["#fdf2f8", "#f472b6", "#fda4af"],
-    violetGold: ["#c4b5fd", "#a855f7", "#fde047"],
-    mono: ["#ffffff", "#cbd5e1", "#e2e8f0"]
+
+  const PALETTES = {
+    lavenderGold: ["#ffffff", "#f472b6", "#c4b5fd", "#fcd34d", "#a855f7"],
+    roseWhite: ["#ffffff", "#fbcfe8", "#f472b6", "#fdf4ff", "#fda4af"],
+    violetGold: ["#ffffff", "#d8b4fe", "#a855f7", "#fde047", "#f59e0b"],
+    mono: ["#ffffff", "#e2e8f0", "#cbd5e1", "#94a3b8", "#f8fafc"]
   };
 
   const canvas = document.getElementById("artCanvas");
   const ctx = canvas.getContext("2d", { alpha: false });
-  const colorWallCvs = document.createElement("canvas");
-  const bwPortCvs = document.createElement("canvas");
-  const colPortCvs = document.createElement("canvas");
-  const photoMaskCvs = document.createElement("canvas");
+  const offImg = document.createElement("canvas");
+  const offCtx = offImg.getContext("2d", { willReadFrequently: true });
 
-  let density = window.innerWidth < 768 ? 4000 : 7000;
-  let speedMul = 1.0, brightnessAdj = 0, contrastAdj = 1.35, featureBoost = true;
+  const isMobile = window.innerWidth < 768;
+  let density = isMobile ? 3500 : 7000;
+  let speedMul = 1.0, brightnessAdj = 0, contrastAdj = 1.3, featureBoost = true;
   let langMode = "all", paletteKey = "lavenderGold", revealStyle = "bwHighlights", bgColor = "#05030a";
 
-  let activePhrases = [], wordGrid = [], uploadedImg = null;
-  let playing = true, elapsed = 0, manualZoom = 1.0, currentZoom = 5.5;
-  let audioEl = null, isMuted = false, finalShown = false, renderedWordCount = 0;
-  let userCursor = null, cursorFade = 0, vw = 1, vh = 1;
-  let anchors = { eye: [0.46, 0.42], lips: [0.5, 0.6], ring: [0.64, 0.55], hair: [0.36, 0.28] };
+  let activePhrases = [], atlas = [], glowDot = null;
+  let particles = [], targetPoints = [], uploadedImg = null;
+  let playing = true, elapsed = 0, manualZoom = 1.0, currentZoom = 1.0;
+  let audioEl = null, isMuted = false, finalShown = false;
 
   const $ = id => document.getElementById(id);
+
+  function buildGlowSprite() {
+    const c = document.createElement("canvas");
+    c.width = c.height = 32;
+    const g = c.getContext("2d");
+    const grd = g.createRadialGradient(16, 16, 1, 16, 16, 16);
+    grd.addColorStop(0, "rgba(252, 211, 77, 0.9)");
+    grd.addColorStop(0.4, "rgba(244, 114, 182, 0.35)");
+    grd.addColorStop(1, "rgba(0, 0, 0, 0)");
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 32, 32);
+    glowDot = c;
+  }
 
   function getActivePhrases() {
     if (langMode === "all") return [...LANG_DB.en, ...LANG_DB.indian, ...LANG_DB.european, ...LANG_DB.asian];
     return LANG_DB[langMode] || LANG_DB.en;
   }
 
-  function buildDefaultPortraitData(w, h) {
-    const c = document.createElement("canvas");
-    c.width = w; c.height = h;
-    const g = c.getContext("2d");
-    g.fillStyle = "#000"; g.fillRect(0, 0, w, h);
-
-    const cx = w * 0.5, cy = h * 0.44, r = Math.min(w, h) * 0.26;
-    const rad = g.createRadialGradient(cx, cy - r * 0.1, r * 0.15, cx, cy, r * 1.45);
-    rad.addColorStop(0, "#ffffff");
-    rad.addColorStop(0.55, "#888888");
-    rad.addColorStop(1, "#000000");
-    g.fillStyle = rad;
-    g.beginPath(); g.ellipse(cx, cy, r * 0.88, r * 1.15, 0, 0, Math.PI * 2); g.fill();
-
-    // Eyes, nose, lips shading for classic demo portrait
-    g.fillStyle = "#111";
-    g.beginPath(); g.ellipse(cx - r * 0.34, cy - r * 0.14, r * 0.16, r * 0.08, 0, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.ellipse(cx + r * 0.34, cy - r * 0.14, r * 0.16, r * 0.08, 0, 0, Math.PI * 2); g.fill();
-    g.fillStyle = "#fff";
-    g.beginPath(); g.arc(cx - r * 0.34, cy - r * 0.14, r * 0.05, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.arc(cx + r * 0.34, cy - r * 0.14, r * 0.05, 0, Math.PI * 2); g.fill();
-
-    g.strokeStyle = "#fff"; g.lineWidth = r * 0.06;
-    g.beginPath(); g.moveTo(cx, cy - r * 0.08); g.lineTo(cx, cy + r * 0.22); g.stroke();
-    g.fillStyle = "#ddd";
-    g.beginPath(); g.ellipse(cx, cy + r * 0.45, r * 0.26, r * 0.09, 0, 0, Math.PI * 2); g.fill();
-
-    // Shoulders
-    const sh = g.createLinearGradient(0, cy + r, 0, h);
-    sh.addColorStop(0, "#bbb"); sh.addColorStop(1, "#000");
-    g.fillStyle = sh;
-    g.beginPath(); g.ellipse(cx, cy + r * 1.65, r * 1.5, r * 0.85, 0, Math.PI, Math.PI * 2); g.fill();
-    return g.getImageData(0, 0, w, h).data;
-  }
-    ctx.save();
-    ctx.fillStyle = "rgba(255,255,255,0.16)";
-    ctx.fillRect(x0, y0 + 10, barW, 2);
-    ctx.fillStyle = "#f472b6";
-    ctx.fillRect(x0, y0 + 10, barW * Math.min(1, progress), 2.5);
-
-    ctx.font = `600 9.5px Inter, sans-serif`;
-    ctx.textAlign = "center";
-    steps.forEach((st, i) => {
-      const sx = x0 + (i / (steps.length - 1)) * barW;
-      ctx.fillStyle = st === activeLabel ? "#fcd34d" : "rgba(226,232,240,0.55)";
-      ctx.fillText(st, sx, y0 + 3);
+  function buildAtlas() {
+    activePhrases = getActivePhrases();
+    $("langCount").textContent = `Languages: ${activePhrases.length}`;
+    const cols = PALETTES[paletteKey] || PALETTES.lavenderGold;
+    atlas = activePhrases.map(phrase => {
+      return cols.map(col => {
+        const c = document.createElement("canvas");
+        const g = c.getContext("2d");
+        const font = `italic 600 18px "Cormorant Garamond", "Noto Sans", Georgia, serif`;
+        g.font = font;
+        const w = Math.max(24, Math.ceil(g.measureText(phrase).width) + 12);
+        const h = 28;
+        c.width = w; c.height = h;
+        g.font = font;
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.fillStyle = col;
+        g.fillText(phrase, w / 2, h / 2);
+        return c;
+      });
     });
-    ctx.restore();
+  }
+
+  function generateDefaultSilhouette() {
+    const w = 150, h = 190;
+    offImg.width = w; offImg.height = h;
+    offCtx.fillStyle = "#000";
+    offCtx.fillRect(0, 0, w, h);
+
+    const g = offCtx.createRadialGradient(w * 0.5, h * 0.38, 6, w * 0.5, h * 0.42, 60);
+    g.addColorStop(0, "#ffffff");
+    g.addColorStop(0.55, "#b0b0b0");
+    g.addColorStop(1, "#000000");
+    offCtx.fillStyle = g;
+    offCtx.beginPath();
+    offCtx.ellipse(w * 0.5, h * 0.36, 32, 42, 0, 0, Math.PI * 2);
+    offCtx.fill();
+
+    // Subtle facial highlights + shoulders silhouette
+    offCtx.fillStyle = "#dcdcdc";
+    offCtx.beginPath();
+    offCtx.ellipse(w * 0.5, h * 0.85, 55, 42, 0, Math.PI, Math.PI * 2);
+    offCtx.fill();
+
+    offCtx.strokeStyle = "#ffffff";
+    offCtx.lineWidth = 2.2;
+    offCtx.beginPath();
+    offCtx.arc(w * 0.41, h * 0.34, 4, 0, Math.PI * 2);
+    offCtx.arc(w * 0.59, h * 0.34, 4, 0, Math.PI * 2);
+    offCtx.stroke();
+    extractPointsFromOffscreen(w, h);
+  }
+
+  function sampleUploadedPhoto() {
+    if (!uploadedImg) return generateDefaultSilhouette();
+    const maxDim = 180;
+    const scale = Math.min(maxDim / uploadedImg.width, maxDim / uploadedImg.height);
+    const w = Math.max(40, Math.round(uploadedImg.width * scale));
+    const h = Math.max(40, Math.round(uploadedImg.height * scale));
+    offImg.width = w; offImg.height = h;
+
+    offCtx.fillStyle = "#000";
+    offCtx.fillRect(0, 0, w, h);
+    offCtx.drawImage(uploadedImg, 0, 0, w, h);
+    extractPointsFromOffscreen(w, h);
+  }
+
+  function extractPointsFromOffscreen(w, h) {
+    const imgData = offCtx.getImageData(0, 0, w, h).data;
+    const lums = new Float32Array(w * h);
+
+    for (let i = 0; i < w * h; i++) {
+      const idx = i * 4;
+      let v = (0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2]) / 255;
+      v = ((v - 0.5) * contrastAdj + 0.5) + (brightnessAdj / 100);
+      lums[i] = Math.max(0, Math.min(1, v));
+    }
+
+    targetPoints = [];
+    const viewW = window.innerWidth, viewH = window.innerHeight;
+    const fitScale = Math.min((viewW * 0.78) / w, (viewH * 0.68) / h);
+    const offsetX = (viewW - w * fitScale) / 2;
+    const offsetY = (viewH - h * fitScale) / 2 - 12;
+
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const i = y * w + x;
+        const lum = lums[i];
+        const gx = Math.abs(lums[i + 1] - lums[i - 1]);
+        const gy = Math.abs(lums[i + w] - lums[i - w]);
+        const edge = Math.min(1, (gx + gy) * 2.2);
+        const weight = featureBoost ? Math.max(lum, edge * 0.95) : lum;
+
+        if (weight > 0.14) {
+          targetPoints.push({
+            tx: offsetX + x * fitScale + (Math.random() - 0.5) * fitScale,
+            ty: offsetY + y * fitScale + (Math.random() - 0.5) * fitScale,
+            lum, edge: edge > 0.25, weight
+          });
+        }
+      }
+    }
+    if (targetPoints.length === 0) targetPoints.push({ tx: viewW / 2, ty: viewH / 2, lum: 1, edge: true, weight: 1 });
+    assignParticles();
+  }
+
+  function assignParticles() {
+    const viewW = window.innerWidth, viewH = window.innerHeight;
+    particles = [];
+    $("wordCount").textContent = `Words: ${density.toLocaleString()}`;
+
+    for (let i = 0; i < density; i++) {
+      const tp = targetPoints[Math.floor(Math.random() * targetPoints.length)];
+      const angle = Math.random() * Math.PI * 2;
+      const spread = (0.3 + Math.random() * 0.9) * Math.max(viewW, viewH) * 0.75;
+      const isHighlight = (i % 13 === 0) || (tp.edge && i % 4 === 0);
+
+      particles.push({
+        x: viewW / 2 + Math.cos(angle) * spread,
+        y: viewH / 2 + Math.sin(angle) * spread,
+        sx: viewW / 2 + Math.cos(angle) * spread,
+        sy: viewH / 2 + Math.sin(angle) * spread,
+        tx: tp.tx, ty: tp.ty,
+        lum: tp.lum, edge: tp.edge,
+        phraseIdx: i % activePhrases.length,
+        colorIdx: isHighlight ? (1 + (i % 3)) : 0,
+        scale: 0.42 + Math.random() * 0.65,
+        depth: 0.4 + Math.random() * 0.9,
+        phase: Math.random() * Math.PI * 2,
+        vx: (Math.random() - 0.5) * 18,
+        vy: (Math.random() - 0.5) * 14,
+        glow: (i % 28 === 0)
+      });
+    }
+  }
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sampleUploadedPhoto();
+  }
+
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
 
   let lastTime = performance.now();
   function animate(now) {
     const dt = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
+
     if (playing) elapsed += dt * speedMul;
 
+    const vw = window.innerWidth, vh = window.innerHeight;
     ctx.fillStyle = bgColor;
     ctx.fillRect(0, 0, vw, vh);
 
-    let stageNum = 1, stageZoom = 5.6, wallAlpha = 0, bwAlpha = 0, spotAlpha = 0, tlProg = 0, tlLbl = "WORD";
-    let shownWords = 30;
+    // 7-Stage Cinematic Camera & Morph Progression
+    let stageNum = 1, stageZoom = 2.5, morph = 0, bwBlend = 0, highlightGlow = 0;
 
-    if (elapsed < 3.0) {
-      stageNum = 1; tlLbl = "WORD"; tlProg = (elapsed / 3.0) * 0.16;
-      stageZoom = 5.6 - (elapsed / 3.0) * 2.4;
-      wallAlpha = Math.max(0, (elapsed - 1.5) / 1.5);
-      shownWords = Math.round(30 + (elapsed / 3.0) * 400);
-    } else if (elapsed < 7.0) {
-      stageNum = 2; tlLbl = "WORD"; tlProg = 0.16 + ((elapsed - 3.0) / 4.0) * 0.14;
-      stageZoom = 3.2 - ((elapsed - 3.0) / 4.0) * 2.15;
-      wallAlpha = 1;
-      shownWords = Math.round(430 + ((elapsed - 3.0) / 4.0) * (renderedWordCount - 430));
-    } else if (elapsed < 10.5) {
-      stageNum = 3; tlLbl = "PORTRAIT"; tlProg = 0.30 + ((elapsed - 7.0) / 3.5) * 0.2;
-      stageZoom = 1.05 - ((elapsed - 7.0) / 3.5) * 0.05;
-      wallAlpha = 1 - ((elapsed - 7.0) / 3.5);
-      bwAlpha = (elapsed - 7.0) / 3.5;
-      shownWords = renderedWordCount;
+    if (elapsed < 2.5) {
+      stageNum = 1; stageZoom = 2.5 - (elapsed / 2.5) * 0.6;
+    } else if (elapsed < 5.5) {
+      stageNum = 2; stageZoom = 1.9 - ((elapsed - 2.5) / 3.0) * 0.5;
+    } else if (elapsed < 8.5) {
+      stageNum = 3; stageZoom = 1.4 - ((elapsed - 5.5) / 3.0) * 0.35;
+    } else if (elapsed < 12.0) {
+      stageNum = 4; stageZoom = 1.05;
+      morph = easeInOutCubic((elapsed - 8.5) / 3.5) * 0.45;
+    } else if (elapsed < 16.0) {
+      stageNum = 5; stageZoom = 1.05 - ((elapsed - 12.0) / 4.0) * 0.05;
+      morph = 0.45 + easeInOutCubic((elapsed - 12.0) / 4.0) * 0.55;
+    } else if (elapsed < 18.5) {
+      stageNum = 6; stageZoom = 1.0; morph = 1.0;
+      bwBlend = (elapsed - 16.0) / 2.5;
     } else {
-      stageNum = elapsed < 14.0 ? 4 : (elapsed < 17.5 ? 5 : (elapsed < 21.0 ? 6 : 7));
-      stageZoom = 1.0; bwAlpha = 1; spotAlpha = Math.min(1, (elapsed - 10.5) / 1.2);
-      shownWords = renderedWordCount;
-      const cycle = ((elapsed - 10.5) % 12) / 12;
-      tlProg = 0.36 + cycle * 0.64;
-      tlLbl = cycle < 0.25 ? "EYE" : (cycle < 0.5 ? "LIPS" : (cycle < 0.75 ? "RING" : "HAIR"));
-      if (!finalShown && elapsed > 18.0) {
+      stageNum = 7; stageZoom = 1.0; morph = 1.0; bwBlend = 1.0;
+      highlightGlow = Math.min(1, (elapsed - 18.5) / 2.0);
+      if (!finalShown && elapsed > 19.2) {
         finalShown = true;
         const ov = $("finalMessageOverlay");
         ov.classList.remove("hidden");
         requestAnimationFrame(() => ov.classList.add("visible"));
       }
     }
-    currentZoom += (stageZoom * manualZoom - currentZoom) * 0.1;
-    $("stageLabel").textContent = stageNum >= 4 ? "CURSOR • colour" : `Stage ${stageNum}/7`;
+
+    currentZoom += (stageZoom * manualZoom - currentZoom) * 0.08;
+    $("stageLabel").textContent = `Stage ${stageNum}/7`;
     $("zoomStatus").textContent = `Zoom: ${currentZoom.toFixed(2)}x`;
-    $("wordCount").textContent = `Words: ${shownWords.toLocaleString()}`;
 
     ctx.save();
     ctx.translate(vw / 2, vh / 2);
     ctx.scale(currentZoom, currentZoom);
     ctx.translate(-vw / 2, -vh / 2);
 
-    if (wallAlpha > 0.01) {
-      ctx.globalAlpha = wallAlpha;
-      ctx.drawImage(revealStyle === "pureBw" ? bwPortCvs : colorWallCvs, 0, 0);
-    }
-    if (bwAlpha > 0.01) {
-      ctx.globalAlpha = bwAlpha;
-      ctx.drawImage(revealStyle === "colored" ? colPortCvs : bwPortCvs, 0, 0);
-    }
-    ctx.restore();
+    const floatAmp = 1 - morph * 0.92;
+    const tSec = now * 0.001;
 
-    if (elapsed < 2.6) {
-      ctx.globalAlpha = Math.max(0, 1 - elapsed / 2.6);
-      drawCloseUpVectorWords(currentZoom);
-    }
-    ctx.globalAlpha = 1;
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const fx = p.sx + Math.sin(tSec * 0.7 + p.phase) * 28 * p.depth + p.vx * Math.min(elapsed, 6) * 0.4;
+      const fy = p.sy + Math.cos(tSec * 0.6 + p.phase) * 22 * p.depth + p.vy * Math.min(elapsed, 6) * 0.4;
 
-    // Italic top-center poetic caption
-    if (elapsed > 2.2) {
-      ctx.save();
-      ctx.globalAlpha = Math.min(0.9, (elapsed - 2.2) * 0.6) * (stageNum >= 6 ? 0.55 : 1);
-      ctx.font = `italic 500 ${Math.max(16, Math.min(26, vw * 0.045))}px "Cormorant Garamond", Georgia, serif`;
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#faf5ff";
-      ctx.fillText("every word, a different language...", vw / 2, 74);
-      ctx.restore();
-    }
+      const x = fx + (p.tx - fx) * morph + Math.sin(tSec * 1.4 + p.phase) * (1.2 * floatAmp);
+      const y = fy + (p.ty - fy) * morph + Math.cos(tSec * 1.2 + p.phase) * (1.2 * floatAmp);
 
-    // Stage 4-7: Glowing Cursor Spotlight & Language Tooltip
-    if (spotAlpha > 0.05) {
-      let cx, cy;
-      if (userCursor && cursorFade > 0) {
-        cx = userCursor.x; cy = userCursor.y;
-        cursorFade -= dt * 0.2;
-      } else {
-        const t = (elapsed - 10.5) * 0.35;
-        const keys = [anchors.eye, anchors.lips, anchors.ring, anchors.hair];
-        const idx = Math.floor(t) % 4, nxt = (idx + 1) % 4, frac = t - Math.floor(t);
-        const s = frac * frac * (3 - 2 * frac);
-        cx = (keys[idx][0] + (keys[nxt][0] - keys[idx][0]) * s) * vw;
-        cy = (keys[idx][1] + (keys[nxt][1] - keys[idx][1]) * s) * vh;
+      // Cull off-screen words for high mobile FPS
+      const sx = (x - vw / 2) * currentZoom + vw / 2;
+      const sy = (y - vh / 2) * currentZoom + vh / 2;
+      if (sx < -80 || sx > vw + 80 || sy < -40 || sy > vh + 40) continue;
+
+      let cIdx = p.colorIdx;
+      if (revealStyle === "pureBw" && bwBlend > 0.3) cIdx = 0;
+      else if (revealStyle === "bwHighlights" && bwBlend > 0.4) {
+        cIdx = (highlightGlow > 0.2 && p.edge && p.colorIdx > 0) ? p.colorIdx : 0;
       }
 
-      const spotR = Math.min(vw, vh) * 0.22;
-      ctx.save();
-      ctx.globalAlpha = spotAlpha;
-      ctx.beginPath(); ctx.arc(cx, cy, spotR, 0, Math.PI * 2); ctx.clip();
-      ctx.drawImage(colPortCvs, 0, 0);
-      const bloom = ctx.createRadialGradient(cx, cy, 4, cx, cy, spotR);
-      bloom.addColorStop(0, "rgba(252, 211, 77, 0.45)");
-      bloom.addColorStop(0.5, "rgba(244, 114, 182, 0.22)");
-      bloom.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = bloom;
-      ctx.fillRect(cx - spotR, cy - spotR, spotR * 2, spotR * 2);
-      ctx.restore();
+      const sprite = atlas[p.phraseIdx % atlas.length][cIdx];
+      const sz = p.scale * (1 - morph * 0.38) * (0.7 + p.depth * 0.3);
+      const w = sprite.width * sz;
+      const h = sprite.height * sz;
 
-      // Pointer Cursor + Language Tooltip
-      ctx.save();
-      ctx.globalAlpha = spotAlpha;
-      ctx.fillStyle = "#ffffff";
-      ctx.strokeStyle = "#000000";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + 16); ctx.lineTo(cx + 5, cy + 12);
-      ctx.lineTo(cx + 11, cy + 15); ctx.closePath();
-      ctx.fill(); ctx.stroke();
+      const targetAlpha = Math.max(0.12, p.lum * 0.95);
+      const baseAlpha = 0.35 + 0.55 * p.depth;
+      ctx.globalAlpha = Math.min(1, baseAlpha + (targetAlpha - baseAlpha) * morph);
+      ctx.drawImage(sprite, x - w / 2, y - h / 2, w, h);
 
-      const wordInfo = findWordAt(cx, cy);
-      const tipText = `${wordInfo.lang} - ${wordInfo.phrase}`;
-      ctx.font = `600 11.5px Inter, "Noto Sans", sans-serif`;
-      const tw = ctx.measureText(tipText).width + 18;
-      const tx = Math.min(vw - tw - 10, Math.max(10, cx + 14));
-      const ty = Math.min(vh - 120, Math.max(85, cy + 18));
-      ctx.fillStyle = "rgba(18, 12, 24, 0.88)";
-      roundBox(ctx, tx, ty, tw, 26, 7); ctx.fill();
-      ctx.strokeStyle = "rgba(244, 114, 182, 0.55)"; ctx.lineWidth = 1; ctx.stroke();
-      ctx.fillStyle = "#fde68a";
-      ctx.textBaseline = "middle";
-      ctx.fillText(tipText, tx + 9, ty + 13);
-      ctx.restore();
+      if (p.glow && highlightGlow > 0.2 && glowDot) {
+        ctx.globalAlpha = 0.35 * highlightGlow;
+        ctx.drawImage(glowDot, x - 10, y - 10, 20, 20);
+      }
     }
-
-    drawTimeline(tlProg, tlLbl);
+    ctx.restore();
+    ctx.globalAlpha = 1;
     requestAnimationFrame(animate);
-  }
-
-  function resizeAll() {
-    vw = window.innerWidth; vh = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = vw * dpr; canvas.height = vh * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    buildTypographyWalls();
   }
 
   function resetReplay() {
     elapsed = 0; finalShown = false; playing = true;
     $("btnPause").innerHTML = "&#10074;&#10074; Pause";
     const ov = $("finalMessageOverlay");
-    ov.classList.remove("visible"); ov.classList.add("hidden");
+    ov.classList.remove("visible");
+    ov.classList.add("hidden");
   }
 
   function bindUI() {
-    $("densityRange").value = density; $("densityVal").textContent = density;
+    $("densityRange").value = density;
+    $("densityVal").textContent = density;
+
     $("btnPlay").onclick = () => { playing = true; };
     $("btnPause").onclick = () => {
       playing = !playing;
@@ -271,7 +322,7 @@ const PALETTES = {
     };
     $("btnReplay").onclick = resetReplay;
     $("btnZoomIn").onclick = () => { manualZoom = Math.min(3.0, manualZoom + 0.25); };
-    $("btnZoomOut").onclick = () => { manualZoom = Math.max(0.6, manualZoom - 0.25); };
+    $("btnZoomOut").onclick = () => { manualZoom = Math.max(0.55, manualZoom - 0.25); };
 
     $("btnFullscreen").onclick = () => {
       const el = document.documentElement;
@@ -283,12 +334,16 @@ const PALETTES = {
     $("btnCloseDrawer").onclick = () => $("customDrawer").classList.add("hidden");
 
     $("photoInput").onchange = e => {
-      const file = e.target.files[0]; if (!file) return;
-      const url = URL.createObjectURL(file), img = new Image();
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const img = new Image();
       img.onload = () => {
-        uploadedImg = img; URL.revokeObjectURL(url);
+        uploadedImg = img;
+        URL.revokeObjectURL(url);
         $("btnRemovePhoto").classList.remove("hidden");
-        buildTypographyWalls(); resetReplay();
+        sampleUploadedPhoto();
+        resetReplay();
       };
       img.src = url;
     };
@@ -296,44 +351,69 @@ const PALETTES = {
     $("btnRemovePhoto").onclick = () => {
       uploadedImg = null; $("photoInput").value = "";
       $("btnRemovePhoto").classList.add("hidden");
-      buildTypographyWalls(); resetReplay();
+      sampleUploadedPhoto(); resetReplay();
     };
 
     $("audioInput").onchange = e => {
-      const file = e.target.files[0]; if (!file) return;
+      const file = e.target.files[0];
+      if (!file) return;
       if (audioEl) audioEl.pause();
       audioEl = new Audio(URL.createObjectURL(file));
-      audioEl.loop = true; audioEl.volume = parseFloat($("volRange").value); audioEl.muted = isMuted;
+      audioEl.loop = true;
+      audioEl.volume = parseFloat($("volRange").value);
+      audioEl.muted = isMuted;
       audioEl.play().catch(() => {});
-      $("btnMute").classList.remove("hidden"); $("audioExtra").classList.remove("hidden");
+      $("btnMute").classList.remove("hidden");
+      $("audioExtra").classList.remove("hidden");
     };
-    $("btnMute").onclick = () => { isMuted = !isMuted; if (audioEl) audioEl.muted = isMuted; $("btnMute").innerHTML = isMuted ? "&#128263;" : "&#128266;"; };
+
+    $("btnMute").onclick = () => {
+      isMuted = !isMuted;
+      if (audioEl) audioEl.muted = isMuted;
+      $("btnMute").innerHTML = isMuted ? "&#128263;" : "&#128266;";
+    };
     $("btnAudioPlay").onclick = () => { if (audioEl) audioEl.paused ? audioEl.play() : audioEl.pause(); };
     $("volRange").oninput = e => { if (audioEl) audioEl.volume = parseFloat(e.target.value); };
 
-    $("msgInput").oninput = e => { $("finalMessageText").innerHTML = e.target.value.replace(/</g, "&lt;").replace(/\n/g, "<br/>"); };
-    $("langSelect").onchange = e => { langMode = e.target.value; buildTypographyWalls(); };
-    $("paletteSelect").onchange = e => { paletteKey = e.target.value; buildTypographyWalls(); };
+    $("msgInput").oninput = e => {
+      $("finalMessageText").innerHTML = e.target.value.replace(/</g, "&lt;").replace(/\n/g, "<br/>");
+    };
+    $("langSelect").onchange = e => { langMode = e.target.value; buildAtlas(); assignParticles(); };
+    $("paletteSelect").onchange = e => { paletteKey = e.target.value; buildAtlas(); };
     $("revealStyle").onchange = e => { revealStyle = e.target.value; };
-    $("bgColorInput").oninput = e => { bgColor = e.target.value; document.body.style.background = bgColor; buildTypographyWalls(); };
-    $("densityRange").oninput = e => { density = parseInt(e.target.value, 10); $("densityVal").textContent = density; buildTypographyWalls(); };
-    $("speedRange").oninput = e => { speedMul = parseFloat(e.target.value); $("speedVal").textContent = speedMul.toFixed(1) + "x"; };
-    $("brightnessRange").oninput = e => { brightnessAdj = parseInt(e.target.value, 10); $("brightVal").textContent = brightnessAdj; buildTypographyWalls(); };
-    $("contrastRange").oninput = e => { contrastAdj = parseFloat(e.target.value); $("contrastVal").textContent = contrastAdj.toFixed(1); buildTypographyWalls(); };
-    $("featureBoost").onchange = e => { featureBoost = e.target.checked; buildTypographyWalls(); };
+    $("bgColorInput").oninput = e => { bgColor = e.target.value; document.body.style.background = bgColor; };
 
-    canvas.addEventListener("mousemove", e => { userCursor = { x: e.clientX, y: e.clientY }; cursorFade = 3.0; });
-    canvas.addEventListener("touchmove", e => {
-      if (e.touches[0]) { userCursor = { x: e.touches[0].clientX, y: e.touches[0].clientY }; cursorFade = 3.5; }
-    }, { passive: true });
+    $("densityRange").oninput = e => {
+      density = parseInt(e.target.value, 10);
+      $("densityVal").textContent = density;
+      assignParticles();
+    };
+    $("speedRange").oninput = e => {
+      speedMul = parseFloat(e.target.value);
+      $("speedVal").textContent = speedMul.toFixed(1) + "x";
+    };
+    $("brightnessRange").oninput = e => {
+      brightnessAdj = parseInt(e.target.value, 10);
+      $("brightVal").textContent = brightnessAdj;
+      sampleUploadedPhoto();
+    };
+    $("contrastRange").oninput = e => {
+      contrastAdj = parseFloat(e.target.value);
+      $("contrastVal").textContent = contrastAdj.toFixed(1);
+      sampleUploadedPhoto();
+    };
+    $("featureBoost").onchange = e => { featureBoost = e.target.checked; sampleUploadedPhoto(); };
+
     canvas.addEventListener("wheel", e => {
       e.preventDefault();
-      manualZoom = Math.max(0.6, Math.min(3.0, manualZoom + (e.deltaY < 0 ? 0.12 : -0.12)));
+      manualZoom = Math.max(0.55, Math.min(3.0, manualZoom + (e.deltaY < 0 ? 0.12 : -0.12)));
     }, { passive: false });
   }
 
+  buildGlowSprite();
+  buildAtlas();
   bindUI();
-  resizeAll();
-  window.addEventListener("resize", resizeAll);
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
   requestAnimationFrame(animate);
 })();
